@@ -37,11 +37,15 @@
 
     # Coding agents (Claude Code, Codex, Muse) -- see .agents/AGENTS.md
     ~/.agents/skills: .agents/skills
+    ~/.agents/roles: .agents/roles
+    ~/.agents/bin: .agents/bin
+    ~/.agents/evals: .agents/evals
     ~/.claude/skills/:
       glob: true
       path: .agents/skills/*
     ~/.claude/CLAUDE.md: .agents/AGENTS.md
     ~/.claude/settings.json: .agents/claude/settings.json
+    ~/.claude/agents: .agents/roles
     ~/.codex/AGENTS.md: .agents/AGENTS.md
     ~/.codex/config.toml: .agents/codex/config.toml
     ~/.config/muse/settings.json: .agents/muse/settings.json
