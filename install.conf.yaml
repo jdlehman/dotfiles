@@ -12,6 +12,7 @@
     - ~/.claude/skills
     - ~/.codex
     - ~/.config/muse
+    - ~/.pi/agent/extensions
 
 - link:
     ~/.gitconfig: git/gitconfig
@@ -50,6 +51,10 @@
     ~/.codex/config.toml: .agents/codex/config.toml
     ~/.codex/agents: .agents/codex/agents
     ~/.config/muse/settings.json: .agents/muse/settings.json
+    ~/.pi/agent/AGENTS.md: .agents/AGENTS.md
+    ~/.pi/agent/agents: .agents/pi/agents
+    ~/.pi/agent/extensions/team: .agents/pi/extensions/team
+    ~/.pi/agent/extensions/subagent: .agents/pi/extensions/subagent
 
 - shell:
     - description: Copy the agent roles for Muse, which ignores symlinked agents
@@ -102,3 +107,20 @@
 - shell:
     - [git submodule update --init --recursive, Installing submodules]
     - [sh ~/.tmux/plugins/tpm/scripts/install_plugins.sh, Install tpm plugins]
+
+- shell:
+    - description: Install the Pi coding agent, in the version that the setup was tested with
+      command: |
+        v=1.12.0
+        if [ "$(pi --version 2>/dev/null)" != "$v" ]; then
+          npm uninstall -g @mariozechner/pi-coding-agent >/dev/null 2>&1
+          npm install -g --ignore-scripts "@earendil-works/pi-coding-agent@$v"
+        fi
+      stderr: true
+      stdout: true
+
+- shell:
+    - description: Start Pi on our setup, unless another default was chosen on this machine (pi-default)
+      command: python3 .agents/pi/set-default.py
+      stderr: true
+      stdout: true

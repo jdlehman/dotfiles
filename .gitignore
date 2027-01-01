@@ -1,0 +1,12 @@
+# Logins, keys and local state of the coding agents. They belong in $HOME, never here.
+auth.json
+auth.json.*
+*credentials*.json
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+team-limits.json
+team-runs/
+.settings.json.lock
