@@ -10,3 +10,4 @@ auth.json.*
 team-limits.json
 team-runs/
 .settings.json.lock
+.nvimlog
