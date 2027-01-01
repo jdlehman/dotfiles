@@ -48,7 +48,14 @@
     ~/.claude/agents: .agents/roles
     ~/.codex/AGENTS.md: .agents/AGENTS.md
     ~/.codex/config.toml: .agents/codex/config.toml
+    ~/.codex/agents: .agents/codex/agents
     ~/.config/muse/settings.json: .agents/muse/settings.json
+
+- shell:
+    - description: Copy the agent roles for Muse, which ignores symlinked agents
+      command: python3 .agents/bin/agent-roles.py install
+      stderr: true
+      stdout: true
 
 - shell:
     - description: Ensure Homebrew is installed
