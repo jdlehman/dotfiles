@@ -7,7 +7,6 @@
 - create:
     - ~/.tmux/plugins
     - ~/.config
-    - ~/.irb
     - ~/.agents
     - ~/.claude/skills
     - ~/.codex
@@ -26,14 +25,11 @@
 
     ~/.phoenix.js: phoenix/phoenix.js
 
-    ~/.emacs.d: emacs.d
-
     ~/.zsh: zsh
     ~/.zshrc: zsh/zshrc
     ~/.zshenv: zsh/zshenv
 
     ~/.iterm2: iterm2
-    ~/.irbrc: irb/irbrc
     ~/.ctags: ctags/ctags
 
     # Coding agents (Claude Code, Codex, Muse) -- see .agents/AGENTS.md
@@ -62,34 +58,16 @@
       stderr: true
       stdout: true
 
-- shell:
-    - description: Ensure Homebrew is installed
-      command: |
-        if ! [[ $( which brew ) ]]
-        then
-          echo "Installing homebrew..."
-          ruby -e "$( curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install )"
-        fi
-      stderr: true
-      stdout: true
-
-- tap:
-    - homebrew/cask-fonts
 - brew:
     - ag
     - fzf
     - git
     - go
-    - ispell
     - node
     - nvim
     - python
-    - python3
     - tmux
     - vim
-    - codespell
-    - prettier
-    - markdownlint-cli
 - cask:
     - phoenix
     # dev icons
@@ -97,10 +75,11 @@
     - font-sauce-code-pro-nerd-font
 
 - shell:
-    - description: Setup neovim plugins
+    - description: Ensure ripgrep is available for Neovim project search
       command: |
-        pip3 install --upgrade neovim
-        pip3 install --upgrade typing
+        if ! command -v rg >/dev/null 2>&1 && [ ! -x "$HOME/.local/bin/rg" ]; then
+          brew install ripgrep
+        fi
       stderr: true
       stdout: true
 

@@ -24,7 +24,6 @@
 
 " SETTINGS {{{
   syntax enable
-  colorscheme seoul256
   " default to dark colorscheme, unless already set to light
   if exists('g:jl_theme') && g:jl_theme == 'light'
     call JLSetTheme('light')

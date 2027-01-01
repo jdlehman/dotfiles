@@ -5,6 +5,11 @@ local undo_dir = vim.fn.stdpath("config") .. "/.undo/"
 vim.g.mapleader = ","
 vim.g.maplocalleader = "<space>"
 
+vim.g.loaded_node_provider = 0
+vim.g.loaded_perl_provider = 0
+vim.g.loaded_python3_provider = 0
+vim.g.loaded_ruby_provider = 0
+
 -- global opts
 vim.opt.hidden = true                               -- Allow buffers to be hidden with unwritten changes
 vim.opt.tabstop = 2                                 -- Tabs are 2 space characters
@@ -46,7 +51,6 @@ vim.opt.dictionary:append('/usr/share/dict/words')  -- add unix dictionary
 vim.opt.complete:remove('i')                        -- do not use included files in completion (for speed in big dirs)
 vim.opt.synmaxcol = 200                             -- Prevent syntax highlighting past X columns for performance
 vim.opt.mouse = 'a'                                 -- Allow scrolling and make vim clickable
-vim.opt.completeopt = {'menu', 'menuone', 'noselect' } -- for nvim-cmp
 -- Decrease update time
 vim.o.updatetime = 250
 vim.wo.signcolumn = 'yes'

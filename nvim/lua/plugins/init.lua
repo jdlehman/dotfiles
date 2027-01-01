@@ -43,56 +43,58 @@ return {
   'tpope/vim-repeat',
   {
     'mbbill/undotree',
-    keys = { "<leader>u" },
+    keys = { "<leader>u", "<leader>uf" },
     config = function()
       require('config.undotree')
     end
   },
 
   -- search
-  -- Fuzzy Finder (files, lsp, etc)
+  -- Fuzzy Finder (files, buffers, and text)
   {
     'nvim-telescope/telescope.nvim',
     branch = '0.1.x',
-    dependencies  = { 'nvim-lua/plenary.nvim' },
+    lazy = false,
+    dependencies = {
+      'nvim-lua/plenary.nvim',
+      {
+        'nvim-telescope/telescope-fzf-native.nvim',
+        build = 'make',
+        cond = vim.fn.executable 'make' == 1,
+      },
+    },
     config = function()
       require('config.telescope')
     end,
-  },
-  -- Fuzzy Finder Algorithm which dependencies  local dependencies to be built. Only load if `make` is available
-  {
-    'nvim-telescope/telescope-fzf-native.nvim',
-    build = 'make',
-    cond = vim.fn.executable 'make' == 1
   },
 
   -- formatting
   'editorconfig/editorconfig-vim',
   'tpope/vim-sleuth', -- auto detect tab spacing
-  {
-    "jose-elias-alvarez/null-ls.nvim",
-    event = { 'BufReadPre', 'BufNewFile' },
-    dependencies  = { "neovim/nvim-lspconfig", "nvim-lua/plenary.nvim" },
-    config = function()
-      require("config.null-ls")
-    end,
-  },
   -- Add indentation guides even on blank lines
   { "lukas-reineke/indent-blankline.nvim", main = "ibl", opts = {} },
 
   -- syntax highlighting
   {
     'nvim-treesitter/nvim-treesitter',
+    lazy = false,
     build = function()
       pcall(require('nvim-treesitter.install').update { with_sync = true })
     end,
-    config = function()
+    config = function(plugin)
+      local runtime_path = vim.opt.runtimepath:get()
+      local plugin_index = vim.fn.index(runtime_path, plugin.dir)
+      local runtime_index = vim.fn.index(runtime_path, vim.env.VIMRUNTIME)
+
+      -- Prefer Neovim's bundled queries over the plugin's older copies.
+      if plugin_index >= 0 and runtime_index >= 0 and plugin_index < runtime_index then
+        table.remove(runtime_path, plugin_index + 1)
+        table.insert(runtime_path, runtime_index + 1, plugin.dir)
+        vim.opt.runtimepath = runtime_path
+      end
+
       require('config.treesitter')
     end,
-  },
-  { -- Additional text objects via treesitter
-    'nvim-treesitter/nvim-treesitter-textobjects',
-    dependencies = { 'nvim-treesitter' },
   },
 
   -- source control
@@ -108,54 +110,9 @@ return {
     cmd = { "DiffviewOpen", "DiffviewClose", "DiffviewToggleFiles", "DiffviewFocusFiles" },
   },
 
-  -- completions
-  {
-    'hrsh7th/nvim-cmp',
-    event = { 'BufReadPre', 'BufNewFile' },
-    dependencies = {
-      'nvim-lspconfig',
-      'hrsh7th/cmp-nvim-lsp',
-      'hrsh7th/cmp-buffer',
-      'hrsh7th/cmp-path',
-      'hrsh7th/cmp-cmdline',
-      'L3MON4D3/LuaSnip' ,
-      'saadparwaiz1/cmp_luasnip',
-    },
-    config = function()
-      require('config.nvim-cmp')
-    end
-  },
-
-  { 'j-hui/fidget.nvim', tag = 'legacy', event = "LspAttach" },
-  -- language server
-  {
-    "neovim/nvim-lspconfig",
-    event = { 'BufReadPre', 'BufNewFile' },
-    dependencies  = {
-      -- install/manage lsps
-      "williamboman/mason.nvim" ,
-      "williamboman/mason-lspconfig.nvim" ,
-      -- useful status updates
-      'j-hui/fidget.nvim',
-      -- Additional lua configuration for nvim
-      'folke/neodev.nvim',
-    },
-    config = function()
-      require('config.lsp')
-    end
-  },
-
   -- Language specific
   { 'pangloss/vim-javascript', ft = 'javascript' },
   { 'keith/swift.vim', ft = 'swift' },
-  {
-    'fatih/vim-go',
-    ft = 'go',
-    build = ':GoUpdateBinaries',
-    config = function()
-      require('config.vim-go')
-    end
-  },
   { 'StanAngeloff/php.vim', ft = 'php' },
   'jparise/vim-graphql',
   { 'udalov/kotlin-vim', ft = 'kotlin' }

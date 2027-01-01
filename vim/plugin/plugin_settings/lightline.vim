@@ -1,17 +1,17 @@
 " FUNCTIONS {{{
   function! JLModified()
-    return &filetype =~ 'help\|netrw\|gundo' ? '' : &modified ? '+' : &modifiable ? '' : '-'
+    return &filetype =~ 'help\|netrw\|undotree' ? '' : &modified ? '+' : &modifiable ? '' : '-'
   endfunction
 
   function! JLReadonly()
-    return &filetype !~? 'help\|netrw\|gundo' && &readonly ? 'RO' : ''
+    return &filetype !~? 'help\|netrw\|undotree' && &readonly ? 'RO' : ''
   endfunction
 
   function! JLFilename()
     " use full path or just file name depending on screen width
     let filename = winwidth(0) > 90 ? @% : expand('%:t')
-    " do not show filename for help, gundo, fugitive etc.
-    if &filetype =~ 'help\|gundo\|^git' || filename =~ '^\w\+:/'
+    " do not show filename for help, undotree, fugitive etc.
+    if &filetype =~ 'help\|undotree\|^git' || filename =~ '^\w\+:/'
       return ''
     end
     return ('' != JLReadonly() ? JLReadonly() . ' ' : '') .
@@ -20,7 +20,7 @@
   endfunction
 
   function! JLFugitive()
-    if expand('%:t') !~? 'Gundo' && exists('*fugitive#head')
+    if &filetype !~? 'undotree' && exists('*fugitive#head')
       let mark = ''  " edit here for cool mark
       let _ = fugitive#head()
       return strlen(_) ? mark._ : ''
@@ -45,17 +45,16 @@
   set laststatus=2
   let g:lightline = {
     \ 'active': {
-    \   'left': [ ['mode', 'paste'], ['cocstatus', 'gitgutter', 'fugitive', 'filename'] ],
+    \   'left': [ ['mode', 'paste'], ['gitgutter', 'fugitive', 'filename'] ],
     \   'right': [ ['lineinfo'], ['percent'], ['filetype'] ]
     \ },
     \ 'component_function': {
     \   'modified': 'JLModified',
-    \   'readonly': 'JLReadOnly',
+    \   'readonly': 'JLReadonly',
     \   'filename': 'JLFilename',
     \   'filetype': 'JLFiletype',
     \   'fugitive': 'JLFugitive',
-    \   'gitgutter': 'JLGitGutter',
-    \   'cocstatus': 'coc#status'
+    \   'gitgutter': 'JLGitGutter'
     \ },
     \ 'separator': { 'left': "\ue0b0", 'right': "\ue0b2" },
     \ 'subseparator': { 'left': "\ue0b1", 'right': "\ue0b3" },
@@ -65,8 +64,4 @@
 " }}}
 
 " MAPPINGS {{{
-" }}}
-
-" AUTOCOMMANDS {{{
-  autocmd User CocStatusChange,CocDiagnosticChange call lightline#update()
 " }}}

@@ -4,5 +4,4 @@
 .local.zsh
 .projectile
 tags
-.ruby-version
 yarn-error.log

@@ -79,10 +79,16 @@ vim.keymap.set('n', '<leader>sp', ':setlocal spell!<cr>')
 vim.keymap.set('n', '<leader>h', ':nohl<cr>')
 
 -- Remove trailing spaces
-vim.keymap.set('n', '<leader><space>', ':%s/\\s\\+$<cr>``')
+vim.keymap.set('n', '<leader>W', ':%s/\\s\\+$//e<cr>``')
 
 -- Fix indent on code block (paragraph)
 vim.keymap.set('n', '<leader>=', '=ip')
+
+-- diagnostics
+vim.keymap.set('n', '[d', vim.diagnostic.goto_prev)
+vim.keymap.set('n', ']d', vim.diagnostic.goto_next)
+vim.keymap.set('n', '<leader>e', vim.diagnostic.open_float)
+vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist)
 
 -- use magic regex by default
 -- don't have to escape everything anymore
